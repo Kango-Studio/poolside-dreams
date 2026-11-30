@@ -32,7 +32,7 @@ export const Route = createFileRoute("/projects/$slug")({
     }
     return pageMeta({
       title: `${project.title} | Custom Backyard Project — SJ Pools & Landscaping`,
-      description: `${project.scope}. A custom outdoor living project by SJ Pools & Landscaping in ${project.place}.`,
+      description: `${project.scope.split(" · ").join(", ")}. A custom outdoor living project by SJ Pools & Landscaping in ${project.place}.`,
       path: `/projects/${project.slug}`,
       image: "/og/projects.jpg",
     });
@@ -53,8 +53,6 @@ function ProjectDetailPage() {
     <>
       {/* Full-bleed hero */}
       <FramedHero src={hero} alt={project.title}>
-
-
         <Link
           to="/projects"
           className="eyebrow absolute left-6 top-28 z-10 inline-flex items-center gap-3 text-offwhite/80 transition-colors hover:text-sand lg:left-12"
@@ -78,11 +76,13 @@ function ProjectDetailPage() {
 
       {/* Detail strip */}
       <section className="border-b border-border bg-background">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-px border-y border-border bg-border sm:grid-cols-3">
+        <div
+          className={`mx-auto grid max-w-[1600px] grid-cols-1 gap-px border-y border-border bg-border ${project.credit ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+        >
           {[
             ["Location", project.place],
             ["Completed", String(project.year)],
-            ["Photography", "Jimi Smith Photography Group"],
+            ...(project.credit ? [["Photography", project.credit]] : []),
           ].map(([k, v]) => (
             <div key={k} className="bg-background px-6 py-8 lg:px-12">
               <dt className="eyebrow text-muted-foreground">{k}</dt>
@@ -101,13 +101,15 @@ function ProjectDetailPage() {
             </h2>
           </Reveal>
           <Reveal delay={120} className="space-y-6 text-lg leading-relaxed text-muted-foreground">
-            <p>{project.scope}.</p>
-            <p>
-              Designed in full 3D before the first excavation, then built entirely by our own crews
-              — excavation, gunite, masonry, water and light coordinated as one project, not a chain
-              of subcontractors. The result is finished with a lighting and planting plan tuned to
-              the way this family actually uses the property.
-            </p>
+            <p>{project.description}</p>
+            <ul className="space-y-3 border-t border-border pt-6 text-base">
+              {project.scope.split(" · ").map((item) => (
+                <li key={item} className="flex gap-4">
+                  <span aria-hidden className="mt-3 h-px w-5 shrink-0 bg-sand" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>

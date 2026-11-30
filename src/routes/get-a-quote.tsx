@@ -45,7 +45,7 @@ function GetAQuotePage() {
           <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.02] text-offwhite md:text-7xl">
             See your backyard,
             <br />
-            priced in real time.
+            estimated price in real time.
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-silver">
             Design your pool with our interactive planner and get an instant estimate —
@@ -84,8 +84,9 @@ function GetAQuotePage() {
               Build your pool below.
             </h2>
             <p className="mt-6 leading-relaxed text-muted-foreground">
-              Choose your yard, pool size and extras to see an estimated range as you go. It takes
-              about two minutes.
+              Choose your yard, pool size and extras to see an estimated range as you go.
+              <br />
+              It takes about two minutes.
             </p>
           </Reveal>
 

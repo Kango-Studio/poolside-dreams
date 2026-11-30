@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services")({
     pageMeta({
       title: "Outdoor Living Services | SJ Pools & Landscaping",
       description:
-        "Custom pools and patios, landscaping, 3D design and commercial outdoor environments designed and built as one cohesive vision.",
+        "Custom pools and patios, landscaping and 3D design, designed and built as one cohesive vision.",
       path: "/services",
       image: "/og/services.jpg",
     }),
@@ -94,30 +94,6 @@ const serviceDetails = [
     ],
     close:
       "You don't have to imagine how the pieces will come together. You can see them together first.",
-  },
-  {
-    id: "commercial",
-    title: "Commercial",
-    lead: "Outdoor environments designed for the people who use them.",
-    intro: [
-      "While much of our work centers on residential properties, SJ Pools & Landscaping also brings our design-build experience to select commercial projects.",
-      "We work with properties where outdoor spaces play an important role in the overall experience — including hospitality environments, clubs, multifamily communities and other commercial settings.",
-    ],
-    listIntro: "Depending on the scope, commercial projects may include:",
-    items: [
-      "Pools and aquatic environments",
-      "Patios and hardscape",
-      "Masonry",
-      "Landscape design and installation",
-      "Site grading and drainage",
-      "Outdoor gathering areas",
-      "Lighting",
-      "Water and fire features",
-    ],
-    body: [
-      "Commercial environments require a different balance of aesthetics, functionality, durability and long-term use. Our approach is to understand how the space needs to perform first, then create a design that feels intentional for both the property and the people who experience it.",
-    ],
-    close: "The same attention to design and craftsmanship — applied at a different scale.",
   },
 ];
 

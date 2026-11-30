@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sjpoolsandlandscaping.com/projects/old-tappan</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://sjpoolsandlandscaping.com/projects/miles</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -67,11 +72,6 @@
   </url>
   <url>
     <loc>https://sjpoolsandlandscaping.com/projects/suffolk</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sjpoolsandlandscaping.com/projects/margo-way</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

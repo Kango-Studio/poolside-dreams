@@ -50,7 +50,7 @@ const stats = [
 ];
 */
 
-const featuredServices = ["pools-patios", "landscaping", "3d-design", "commercial"];
+const featuredServices = ["pools-patios", "landscaping", "3d-design"];
 
 function Home() {
   const latestPosts = Route.useLoaderData().slice(0, 3);
@@ -260,6 +260,8 @@ function Home() {
         </div>
       </section>
 
+      <AchievementsCarousel />
+
       {/* Process */}
       <section className="relative isolate overflow-clip bg-navy-deep text-offwhite">
         <img
@@ -377,8 +379,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      <AchievementsCarousel />
 
       {/* From the blog */}
       {latestPosts.length > 0 && (

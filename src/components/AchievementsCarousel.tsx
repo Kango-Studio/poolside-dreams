@@ -79,7 +79,7 @@ export function AchievementsCarousel() {
               id="achievements-title"
               className="font-display text-5xl leading-[1.05] tracking-tight md:text-6xl"
             >
-              Awards &amp; Press
+              Awards &amp; Magazine Covers
             </h2>
             {preview && (
               <p className="mt-4 text-sm text-muted-foreground">

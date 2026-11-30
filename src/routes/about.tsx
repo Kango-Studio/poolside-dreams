@@ -9,14 +9,13 @@ const heroAbout = getProjectImages("miles")[0];
 const constructionImg = getProjectImages("canfield")[0];
 import ownerImg from "@/assets/about-owner.webp";
 const landscapeImg = getProjectImages("pike")[0];
-import homeImg from "@/assets/projects/margo/05.webp";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageMeta({
       title: "About | 30+ Years of Outdoor Living — SJ Pools & Landscaping",
       description:
-        "For more than two decades, SJ Pools & Landscaping has created complete outdoor environments across New Jersey and the tri-state area.",
+        "For more than 30 years, SJ Pools & Landscaping has created complete outdoor environments across New Jersey and the tri-state area.",
       path: "/about",
       image: "/og/about.jpg",
     }),
@@ -74,7 +73,7 @@ function AboutPage() {
             className="max-w-3xl space-y-7 text-lg leading-relaxed text-muted-foreground"
           >
             <p>
-              For more than two decades, SJ Pools &amp; Landscaping has been transforming properties
+              For more than 30 years, SJ Pools &amp; Landscaping has been transforming properties
               across New Jersey and the tri-state area into outdoor environments designed to be
               lived in — not simply looked at.
             </p>
@@ -178,7 +177,7 @@ function AboutPage() {
               </p>
               <p>Those details are where experience matters.</p>
               <p>
-                After more than 20 years in the industry, we know that building an exceptional
+                After more than 30 years in the industry, we know that building an exceptional
                 outdoor environment isn&apos;t about adding more features. It&apos;s about knowing
                 which details belong together — and executing them with care.
               </p>
@@ -211,44 +210,6 @@ function AboutPage() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="relative isolate overflow-hidden bg-navy-deep text-offwhite">
-        <img
-          src={homeImg}
-          alt=""
-          width={1920}
-          height={1088}
-          loading="lazy"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-navy-deep/82" />
-        <div className="mx-auto max-w-[1600px] px-6 py-28 text-center lg:px-12 lg:py-40">
-          <Reveal className="mx-auto max-w-4xl">
-            <p className="eyebrow text-sand">Outdoor spaces worth coming home to</p>
-            <h2 className="mt-6 font-display text-5xl leading-[1.02] md:text-7xl">
-              Our goal has never been
-              <br />
-              simply to build pools.
-            </h2>
-            <p className="mt-8 font-display text-4xl text-sand md:text-5xl">
-              It&apos;s to create places where life happens.
-            </p>
-            <div className="mx-auto mt-10 max-w-3xl space-y-6 text-lg leading-relaxed text-silver">
-              <p>
-                Places for summer afternoons and late-night conversations. For family dinners,
-                celebrations, quiet weekends and years of memories that haven&apos;t happened yet.
-              </p>
-              <p>
-                A great outdoor space should feel like it was always meant to belong to the home.
-              </p>
-              <p>
-                And when the project is finished, we want our clients to feel something even better
-                than being away — we want them to look forward to coming home.
-              </p>
-            </div>
-          </Reveal>
         </div>
       </section>
 

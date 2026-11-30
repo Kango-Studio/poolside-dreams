@@ -10,11 +10,6 @@ export const services = [
     text: "Planting plans that turn hard space into a living environment — layered, seasonal and low maintenance.",
   },
   {
-    slug: "commercial",
-    title: "Commercial",
-    text: "Clubs, hotels and multi-family properties: pools, hardscape, masonry and full landscape programs.",
-  },
-  {
     slug: "excavating",
     title: "Excavating",
     text: "Expert grading for pools, patios and trenches, plus stump and site removal.",
@@ -51,163 +46,225 @@ export const services = [
   },
 ];
 
-// Real client projects, photographed by Jimi Smith Photography Group.
-// `slug` maps to the folder of compressed photos in src/assets/projects/<slug>/
-// (via getProjectImages in lib/project-images.ts).
+// Real client projects. `slug` maps to the folder of compressed photos in
+// src/assets/projects/<slug>/ (via getProjectImages in lib/project-images.ts).
 //
-// NOTE: `place` is a placeholder — street numbers are intentionally left out
-// for client privacy, but the town/city for each is still needed from you:
-//   - miles       -> "Miles, ???, NJ"        (2025)
-//   - tweed       -> "Tweed, ???, NJ"        (2025)
-//   - canfield    -> "Canfield, ???, NJ"     (2025)
-//   - pike        -> "Pike, ???, NJ"         (2025)
-//   - church      -> "Church, ???, NJ"       (2025)
-//   - margo         -> "Margo, ???, NJ"          (2024, was "12 Margo Ave")
-//   - highwood      -> "Highwood, ???, NJ"       (2024, was "224 Highwood")
-//   - devon         -> "Devon, ???, NJ"          (2024, was "239 Devon")
-//   - hill-hollow   -> "Hill Hollow, ???, NJ"    (2024, was "45 Hill Hollow")
-//   - suffolk       -> "Suffolk, ???, NJ"        (2024, was "63 Suffolk")
-//   - margo-way       -> "Margo Way, ???, NJ"       (2023, was "12 Margo Way" — a
-//                         different property from "margo"/2024 above, just a
-//                         similar street name; confirmed by comparing the photos)
-//   - spring-valley   -> "Spring Valley, ???, NJ"   (2023, was "323 Spring Valley")
-//   - kinnelon        -> "Kinnelon, ???, NJ"        (2023, town name doubles as street)
-//   - mount-englewood -> "Mount Englewood, ???, NJ" (2022, was "270 Mnt. Englewood")
-//   - ray             -> "Ray, ???, NJ"             (2022, was "537 Ray Ave.")
-//   - anderson        -> "Anderson, Closter, NJ"    (2022, was "Anderson Closter" —
-//                         guessed this is street "Anderson" in the town of
-//                         Closter, NJ; double-check this one, it's a guess)
-//   - hillcrest       -> "Hillcrest, ???, NJ"       (2022, was "Hillcrest Blvd.")
-// Swap the city in once you have it.
-// `year` is the real shoot year, read off the photographer's file timestamps —
-// now spans 2022 through 2025, so the year filter on the projects page
-// actually does something.
-export const projects = [
+// - `scope` is the " · " separated list of highlights; `description` is the
+//   paragraph shown on the project page.
+// - `credit` is the photographer credit shown on the project page. Leave it
+//   out when the credit isn't known yet.
+// - `place` is still generic ("New Jersey") where the town hasn't been
+//   confirmed — swap the town in once you have it. Street numbers are left out
+//   on purpose, for client privacy.
+// - `year` is the real shoot year. The newest project comes first: the Home
+//   page shows the first five.
+const JIMI_SMITH = "Jimi Smith Photography Group";
+
+export type Project = {
+  slug: string;
+  title: string;
+  place: string;
+  year: number;
+  scope: string;
+  description: string;
+  credit?: string;
+};
+
+export const projects: Project[] = [
+  {
+    // DRAFT: title and copy still need the client's approval (the Website
+    // Reviews doc left them blank). Photographer credit is unknown too.
+    slug: "old-tappan",
+    title: "The Fire & Water Garden",
+    place: "Old Tappan, NJ",
+    year: 2026,
+    scope:
+      "Long pool with sun shelf & raised spa · Fire-and-water bowls on stacked-stone pedestals · Large-format paver terrace with turf joints · Covered outdoor living room & kitchen · Fire table lounge",
+    description:
+      "A long, narrow pool runs the length of this Old Tappan backyard, with a shallow sun shelf at one end and a raised spa at the other. Along the water, sculptural fire-and-water bowls rise from stacked-stone pedestals, pairing the sound of falling water with the glow of flame at dusk. Large-format pavers laced with turf joints connect the pool to a covered outdoor living room with a fireplace, television and kitchen, while a low fire table anchors a second lounge on the terrace. Dark fencing, layered evergreens and red-leaf maples frame the yard and keep it private through every season.",
+  },
   {
     slug: "miles",
-    title: "Miles",
+    title: "Horizon Line",
     place: "New Jersey",
     year: 2025,
-    scope: "Vanishing-edge pool & raised spa · Bluestone terracing · Landscape lighting",
+    scope:
+      "Infinity edge pool & raised spa · Natural stone terraces · Fire feature · Covered lounge & outdoor kitchen · Landscape lighting",
+    description:
+      "A dark-finish vanishing-edge pool seems to pour straight into the landscape beyond, its surface mirroring the sky above. Beside it, a raised spa clad in fluted natural stone glows blue at dusk, while a sculptural fire bowl adds warmth along the garden’s edge. Large-format pale stone terraces, inlaid with fine lines of turf, connect the pool to a covered lounge and outdoor kitchen, and uplit trees and ornamental grasses complete the setting after dark.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "tweed",
-    title: "Tweed",
+    title: "The Long View",
     place: "New Jersey",
     year: 2025,
-    scope: "Negative-edge lap pool & spa · Bluestone patio · Panoramic water view",
+    scope:
+      "Infinity-edge pool & raised spa · Automatic pool cover · Panoramic water view · Pool design & construction",
+    description:
+      "Built to meet the horizon, this infinity-edge pool stretches toward an open view of the water, its surface mirroring the sky from morning light to sunset. A raised spa sits beside the pool, and a curved edge detail follows the shape of the terrace wall. An automatic cover glides over the water when the pool is not in use, keeping it clean, protected and ready to enjoy. Every line was drawn to keep the view unbroken, so the pool reads less as a feature of the yard and more as part of the landscape beyond.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "church",
-    title: "Church",
+    title: "Mirrorline",
     place: "New Jersey",
     year: 2025,
-    scope: "Reflecting pool · Travertine & wood terrace · Modern outdoor lounge",
+    scope:
+      "Perimeter overflow pool · Dark-finish mirror surface · Large-format stone terrace · Teak lounge seating · Modern outdoor living",
+    description:
+      "A perimeter overflow system holds the water just 2 millimeters from the edge, so the pool sits perfectly level with the terrace and reads like a sheet of black glass. With no visible coping or edge line, the surface mirrors the trees and the architecture around it, turning the pool into the quiet centerpiece of the courtyard. Large-format stone paving flows straight to the water’s edge, and teak loungers with white cushions line the far side, creating a calm, modern place to stay and take in the reflection.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "canfield",
-    title: "Canfield",
+    title: "The Gilded Edge",
     place: "New Jersey",
     year: 2025,
-    scope: "Formal pool & reflecting water feature · Bluestone & brick terrace · Fire feature",
+    scope:
+      "Formal pool & spillover spa · Polished black stone spa · Bluestone & brick terrace · Fire bowls on brick piers · Tanning ledge · Perennial gardens",
+    description:
+      "A formal pool anchored by a raised spa in polished black stone, whose water spills in a smooth sheet into the pool below. Brick piers topped with sculptural white bowls frame the water on both sides, and a bluestone and brick terrace gives the space a composed, timeless character. Inside the pool, a pebble finish flecked with blue glass catches the light, while a shallow tanning ledge and wide steps invite you into the water. Layered white perennials and hydrangeas soften the stone and brick, making the garden feel established from the very first summer.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "pike",
-    title: "Pike",
+    title: "The Garden Retreat",
     place: "New Jersey",
     year: 2025,
-    scope: "Pool & raised spa with sheer descent · Paver patio · Privacy plantings",
+    scope:
+      "Pool & raised spa with sheer descent · Water-spout vessels · Natural stone patio with turf inlay · Gravel fire pit lounge · Outdoor living & dining · Privacy plantings",
+    description:
+      "A raised spa releases a smooth sheet of water into the pool below, while two sculptural black vessels along the edge add a quieter stream and the soft sound of moving water. Around the pool, a stone patio inlaid with fine lines of turf stretches from the sun loungers to a shaded daybed, and wide steps lead the way into the water. Just beyond, a circular gravel fire pit lounge, an outdoor living room with a fire table and a dining area connect the pool to the house, so the whole yard works as one continuous place to gather. Palms, hydrangeas and layered plantings along a slatted privacy screen make the space feel secluded and resort-like.",
+    credit: JIMI_SMITH,
   },
   {
+    // Merges the former "margo" (2024) and "margo-way" (2023) projects — the
+    // team confirmed they are the same property. Photos from both shoots live
+    // in src/assets/projects/margo/.
     slug: "margo",
-    title: "Margo",
+    title: "Stonewater",
     place: "New Jersey",
     year: 2024,
     scope:
-      "Rectangular gunite pool & raised spa · Large-format paver terrace · Turf borders & palm landscaping",
+      "Geometric stone terraces · Sculptural fire features · Linear water channels · Modern pool and spa · Layered garden setting",
+    description:
+      "A sequence of pale stone terraces steps down from the home, connecting the pool and spa with intimate places to gather. Slim water channels and clipped planting trace the crisp geometry, while sculptural fire bowls and a linear flame feature bring warmth to the courtyard after dusk. Surrounded by mature trees and layered greenery, the poolside feels both expansive and sheltered—a modern outdoor retreat shaped by stone, water, and fire.",
+    credit: `${JIMI_SMITH} & DSAL Productions`,
   },
   {
     slug: "highwood",
-    title: "Highwood",
+    title: "Living Outside",
     place: "New Jersey",
     year: 2024,
-    scope: "Twin fire-and-water scupper bowls · Raised spa · Sunken lounge with fire table",
+    scope:
+      "Poolside fire feature · Marble-look stone terrace · Sun shelf loungers · Raised spa with water spillway · Lush garden setting",
+    description:
+      "A broad stone terrace brings the pool, raised spa, and outdoor kitchen together in one welcoming retreat. In-water loungers create a place to unwind, while a sculptural fire feature anchors the foreground and adds a warm glow after sunset. Stepping stones set into the lawn lead through layered planting toward the water, balancing the clean lines of the hardscape with the privacy and softness of the garden.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "devon",
-    title: "Devon",
+    title: "Poolside Retreat",
     place: "New Jersey",
     year: 2024,
-    scope: "Rectangular pool with sun ledge · Bluestone terrace · Wooded privacy landscaping",
+    scope:
+      "Modern swimming pool · Pale stone terrace · Integrated sun shelf · Outdoor lounge seating · Garden privacy",
+    description:
+      "A clean-lined pool anchors this tranquil outdoor living space, with a broad sun shelf for lounging and pale stone paving that connects the water to the home. A simple seating area sits just beyond the pool, while mature trees and layered planting create a sense of privacy. The restrained palette and generous open space make the garden feel like a natural extension of the home, designed for easy days by the water.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "hill-hollow",
-    title: "Hill Hollow",
+    title: "The Poolside Estate",
     place: "New Jersey",
     year: 2024,
-    scope: "Sunken pool & raised spa · Checkerboard paver-and-turf patio · Cabana pergola",
+    scope:
+      "Raised-edge swimming pool · Waterfall spillover · Dramatic evening lighting · Outdoor fire lounge · Lush garden setting",
+    description:
+      "At the heart of this outdoor living space, the raised pool sends a sheet of water over its tall stone edge, creating a striking waterfall effect. Blue lighting brings the cascade to life after dark, while a fire feature and covered lounge offer a warm place to gather beside the water. Framed by palms, flowering plants, and mature trees, the pool feels like a private resort woven into the garden.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "suffolk",
-    title: "Suffolk",
+    title: "The Poolside Lounge",
     place: "New Jersey",
     year: 2024,
-    scope: "Rectangular pool & attached spa · Bluestone terrace · Secondary fire-pit lounge",
-  },
-  {
-    slug: "margo-way",
-    title: "Margo Way",
-    place: "New Jersey",
-    year: 2023,
-    scope: "Linear fire-and-water scupper wall · Outdoor kitchen with pizza oven · Sunken lounge",
+    scope:
+      "Geometric swimming pool · Integrated sun shelf · Pale stone terrace · Umbrella-shaded lounge · Layered garden setting",
+    description:
+      "A generous stone terrace frames the crisp geometry of the pool, with a broad sun shelf offering a shallow place to relax in the water. Umbrella-shaded sofas and a separate fireside seating area make room for gathering around the pool throughout the day. Curved garden beds soften the clean lines with layered greenery, creating a polished outdoor living space that feels welcoming and easy to enjoy.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "spring-valley",
-    title: "Spring Valley",
+    title: "Garden Pool Escape",
     place: "New Jersey",
     year: 2023,
     scope:
-      "Rectangular pool & cabana pavilion · Bluestone terrace · Spa & layered perennial plantings",
+      "Long swimming pool · Integrated spa · Pale stone terrace · Covered outdoor kitchen · Sun loungers and garden borders",
+    description:
+      "A long, clean-lined pool stretches beside a spacious stone terrace, with an attached spa and shallow entry area for relaxing by the water. The covered pavilion brings cooking and dining into the heart of the outdoor living space, while nearby loungers offer a sunny spot to unwind. Flowering garden beds and open lawn soften the broad paved area, creating an easy flow between the pool, patio, and backyard.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "kinnelon",
-    title: "Kinnelon",
+    title: "The Infinity Pool Retreat",
     place: "New Jersey",
     year: 2023,
-    scope: "Vanishing-edge infinity pool · Raised concrete-clad spa platform · Linear fire feature",
+    scope:
+      "Infinity-edge pool · Curved stone-clad pool wall · Integrated spa · Sun shelf loungers · Outdoor fire feature",
+    description:
+      "The pool’s sweeping edge opens toward the wooded landscape, creating a resort-like setting that feels connected to its surroundings. A raised spa, shallow lounging shelf, and broad stone terrace bring different ways to enjoy the water together. Near the home, a linear fire feature adds a warm focal point for evenings outdoors, while the surrounding trees give the expansive poolside a sense of privacy.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "mount-englewood",
-    title: "Mount Englewood",
+    title: "The Long Pool Retreat",
     place: "New Jersey",
     year: 2022,
     scope:
-      "Fire-and-water scupper feature · Louvered pergola with outdoor TV lounge · Fire pit table",
+      "Long swimming pool · Integrated spa · Pale stone terrace · Covered outdoor lounge · Fire pit and cabana seating",
+    description:
+      "A long, straight pool draws the eye through this spacious outdoor living area, with a raised spa positioned at its far end. Broad stone terraces connect the water to a covered lounge, while cabana-style daybeds offer quieter spots to relax beside the lawn. A central fire feature brings people together after sunset, and mature trees frame the retreat with a feeling of privacy.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "ray",
-    title: "Ray",
+    title: "The Backyard Pool Club",
     place: "New Jersey",
     year: 2022,
-    scope: "Rectangular pool & raised spa · Turf lawn · Covered patio pavilion & privacy hedge",
+    scope:
+      "Geometric swimming pool · Raised spa · Pool basketball hoop · Outdoor kitchen and bar · Fire lounge",
+    description:
+      "A generous pool and raised spa turn this backyard into a lively place to swim, play, and gather. A basketball hoop brings a playful touch to the water, while the covered patio combines an outdoor kitchen, bar seating, and a comfortable lounge around the fire table. Sun loungers sit on the lawn beside the pool, and tall evergreens add privacy around the crisp, modern setting.",
+    credit: JIMI_SMITH,
   },
   {
+    // The Website Reviews doc says this one needs newer photos — the current
+    // ones are the 2022 shoot. Swap them in src/assets/projects/anderson/.
     slug: "anderson",
-    title: "Anderson",
+    title: "The Poolside Retreat",
     // Best guess from the folder name "Anderson Closter" — Closter is a real NJ
     // town, so this reads as street "Anderson" in Closter. Confirm with the client.
     place: "Closter, NJ",
     year: 2022,
     scope:
-      "Rectangular pool with tanning ledge · Scupper wall waterfall · Covered outdoor kitchen & fire pit",
+      "Swimming pool with integrated spa · Sun shelf loungers · Waterfall feature · Linear fire feature · Lush, private garden",
+    description:
+      "A spacious pool and mosaic-lined spa form the centerpiece of this garden retreat, with a shallow lounging area that brings the sunbeds right to the water’s edge. At the far end, water spills from a raised stone feature into the pool, adding movement and a gentle soundtrack to the setting. A linear fire feature warms the terrace after sunset, while mature trees and layered planting create a secluded backdrop for outdoor living.",
+    credit: JIMI_SMITH,
   },
   {
     slug: "hillcrest",
-    title: "Hillcrest",
+    title: "The Water’s Edge",
     place: "New Jersey",
     year: 2022,
     scope:
-      "Modern pool house with color-changing LED lighting · Fire pit lounge · Scupper waterfall",
+      "Raised-edge pool · Waterfall spillways · Integrated spa · Sun shelf loungers · Fire pit terrace",
+    description:
+      "A raised pool edge features several slim spillways that send ribbons of water into the pool, adding movement and a soft water sound to the terrace. The integrated spa and shallow sun shelf create inviting places to unwind, while broad stone steps connect the water to a covered outdoor lounge. A fire pit anchors the seating area, and the surrounding lawn and mature trees make this a relaxed setting for spending time outdoors.",
+    credit: JIMI_SMITH,
   },
 ];
 
