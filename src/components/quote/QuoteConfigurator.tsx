@@ -598,6 +598,16 @@ function QuestionStep({
               ))}
             </SelectContent>
           </Select>
+          {chosen?.imageUrl && (
+            <div className="mt-6 aspect-[16/9] overflow-hidden rounded-md bg-muted">
+              <img
+                key={chosen.id}
+                src={chosen.imageUrl}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
           {chosen?.description && (
             <p className="mt-6 leading-relaxed text-muted-foreground">{chosen.description}</p>
           )}
@@ -607,10 +617,18 @@ function QuestionStep({
   }
 
   if (step.inputType === "multi") {
+    const hasImages = step.options.some((option) => option.imageUrl);
     return (
       <section>
         {heading}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        <div
+          className={cn(
+            "mt-10 grid gap-5",
+            hasImages
+              ? "[grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]"
+              : "sm:grid-cols-2",
+          )}
+        >
           {step.options.map((option) => {
             const isSelected = selected.includes(option.id);
             return (
@@ -622,18 +640,33 @@ function QuestionStep({
                 onClick={() => onToggle(option.id)}
                 className={cn(
                   cardBase,
-                  "p-6 pr-14",
+                  "group overflow-hidden",
+                  !hasImages && "p-6 pr-14",
                   isSelected
                     ? "bg-background shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] ring-2 ring-sand"
                     : "bg-muted/50 hover:bg-muted",
                 )}
               >
-                <p className="font-display text-xl">{option.label}</p>
-                {option.description && (
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {option.description}
-                  </p>
+                {hasImages && (
+                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                    {option.imageUrl && (
+                      <img
+                        src={option.imageUrl}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
                 )}
+                <div className={cn(hasImages && "p-5")}>
+                  <p className="font-display text-xl">{option.label}</p>
+                  {option.description && (
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {option.description}
+                    </p>
+                  )}
+                </div>
                 {isSelected && <SelectedBadge />}
               </button>
             );
@@ -649,8 +682,18 @@ function QuestionStep({
     <section>
       {heading}
       {option && (
-        <div className="mt-10 flex flex-col gap-6 rounded-md bg-muted/50 p-7 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-md">
+        <div className="mt-10 flex flex-col gap-6 overflow-hidden rounded-md bg-muted/50 p-7 sm:flex-row sm:items-center sm:justify-between">
+          {option.imageUrl && (
+            <div className="-mx-7 -mt-7 aspect-[16/9] overflow-hidden bg-muted sm:m-0 sm:aspect-[4/3] sm:w-56 sm:shrink-0 sm:rounded-md">
+              <img
+                src={option.imageUrl}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+          <div className="max-w-md sm:flex-1">
             <p className="font-display text-2xl">{option.label}</p>
             {option.description && (
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

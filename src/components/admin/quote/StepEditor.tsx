@@ -340,7 +340,7 @@ export function StepEditor({
               option={option}
               index={index}
               count={step.options.length}
-              showImage={step.inputType === "cards"}
+              showImage
               currency={currency}
               onChange={(next) =>
                 setOptions(step.options.map((o) => (o.id === next.id ? next : o)))

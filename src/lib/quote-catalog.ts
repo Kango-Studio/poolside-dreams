@@ -11,12 +11,16 @@
 export type QuoteInputType = "cards" | "select" | "multi" | "toggle";
 
 export const QUOTE_INPUT_TYPES: { value: QuoteInputType; label: string; hint: string }[] = [
-  { value: "cards", label: "Image cards", hint: "Visitors pick one card with an image." },
+  {
+    value: "cards",
+    label: "Image cards",
+    hint: "Visitors pick one card. Add an image to each option.",
+  },
   { value: "select", label: "Dropdown", hint: "Visitors pick one option from a list." },
   {
     value: "multi",
     label: "Multiple choice",
-    hint: "Visitors can tick as many options as they like.",
+    hint: "Visitors can tick as many options as they like. Images are optional.",
   },
   { value: "toggle", label: "Yes / No", hint: "A single item the visitor adds or skips." },
 ];
