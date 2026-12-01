@@ -5,8 +5,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CtaBand } from "./index";
-const heroAbout = getProjectImages("miles")[0];
-const constructionImg = getProjectImages("canfield")[0];
+import heroAbout from "@/assets/about-hero.webp";
+import constructionImg from "@/assets/about-working.webp";
 import ownerImg from "@/assets/about-owner.webp";
 const landscapeImg = getProjectImages("pike")[0];
 
@@ -35,7 +35,7 @@ const craftDetails = [
 function AboutPage() {
   return (
     <>
-      <FramedHero src={heroAbout} alt="Miles outdoor living project">
+      <FramedHero src={heroAbout} alt="Infinity-edge pool and terraced landscape by SJ Pools & Landscaping">
         <div className="relative grid w-full gap-10 px-6 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:pb-16">
           <div>
             <p className="eyebrow text-sand">30+ Years of Experience</p>
@@ -124,9 +124,9 @@ function AboutPage() {
             <div className="relative overflow-hidden shadow-[0_40px_90px_-35px_rgba(0,0,0,0.8)]">
               <img
                 src={constructionImg}
-                alt="Canfield outdoor living project by SJ Pools & Landscaping"
-                width={1408}
-                height={1008}
+                alt="Aerial view of a backyard pool, outdoor kitchen and landscaping by SJ Pools & Landscaping"
+                width={1370}
+                height={979}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out hover:scale-105"
               />

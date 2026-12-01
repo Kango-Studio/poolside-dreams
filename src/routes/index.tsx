@@ -126,7 +126,7 @@ function Home() {
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-x-12 md:grid-cols-2 lg:gap-x-16">
+          <div className="mt-8 grid gap-x-10 lg:grid-cols-3 xl:gap-x-12">
             {featuredServices.map((slug, serviceIndex) => {
               const service = services.find((item) => item.slug === slug)!;
               const visual = getProjectImages(projects[serviceIndex]!.slug)[0];
@@ -139,7 +139,7 @@ function Home() {
                     <span className="eyebrow text-sand">
                       {String(serviceIndex + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="font-display text-4xl leading-none transition-colors duration-200 group-hover:text-sand lg:text-5xl">
+                    <h3 className="font-display text-4xl leading-none transition-colors duration-200 group-hover:text-sand lg:text-3xl xl:text-4xl 2xl:text-5xl">
                       {service.title}
                     </h3>
                     <div className="relative col-span-3 row-start-2 mx-auto aspect-[3/1] w-full max-w-[36rem] overflow-hidden">
@@ -177,7 +177,7 @@ function Home() {
 
       {/* Selected work */}
       <section className="bg-offwhite">
-        <div className="mx-auto max-w-[1600px] px-6 py-28 lg:px-12 lg:py-44">
+        <div className="mx-auto max-w-[1600px] px-6 pt-28 pb-14 lg:px-12 lg:pt-44 lg:pb-20">
           <Reveal className="flex flex-wrap items-end justify-between gap-10">
             <div>
               <p className="eyebrow text-muted-foreground">Selected work</p>

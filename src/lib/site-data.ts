@@ -76,12 +76,12 @@ export const projects: Project[] = [
     // Reviews doc left them blank). Photographer credit is unknown too.
     slug: "old-tappan",
     title: "The Fire & Water Garden",
-    place: "Old Tappan, NJ",
+    place: "New Jersey",
     year: 2026,
     scope:
       "Long pool with sun shelf & raised spa · Fire-and-water bowls on stacked-stone pedestals · Large-format paver terrace with turf joints · Covered outdoor living room & kitchen · Fire table lounge",
     description:
-      "A long, narrow pool runs the length of this Old Tappan backyard, with a shallow sun shelf at one end and a raised spa at the other. Along the water, sculptural fire-and-water bowls rise from stacked-stone pedestals, pairing the sound of falling water with the glow of flame at dusk. Large-format pavers laced with turf joints connect the pool to a covered outdoor living room with a fireplace, television and kitchen, while a low fire table anchors a second lounge on the terrace. Dark fencing, layered evergreens and red-leaf maples frame the yard and keep it private through every season.",
+      "A long, narrow pool runs the length of this backyard, with a shallow sun shelf at one end and a raised spa at the other. Along the water, sculptural fire-and-water bowls rise from stacked-stone pedestals, pairing the sound of falling water with the glow of flame at dusk. Large-format pavers laced with turf joints connect the pool to a covered outdoor living room with a fireplace, television and kitchen, while a low fire table anchors a second lounge on the terrace. Dark fencing, layered evergreens and red-leaf maples frame the yard and keep it private through every season.",
   },
   {
     slug: "miles",

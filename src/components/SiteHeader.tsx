@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import sjLogo from "../assets/logos/sj-landscaping-pools-logo-03.png";
+import sjLogo from "../assets/logos/sj-pools-logo-2026.png";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -31,7 +31,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 lg:px-12">
         <Link to="/" className="flex items-center">
-          <img src={sjLogo} alt="SJ Pools &amp; Landscaping" className="h-14 w-auto" />
+          <img src={sjLogo} alt="SJ Pools &amp; Landscaping" className="h-11 w-auto lg:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-6 xl:gap-9 lg:flex">

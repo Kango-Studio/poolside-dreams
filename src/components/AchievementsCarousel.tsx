@@ -72,7 +72,7 @@ export function AchievementsCarousel() {
       aria-roledescription="carousel"
       className="overflow-hidden bg-offwhite text-primary"
     >
-      <div className="mx-auto max-w-[1600px] px-6 py-20 lg:px-12 lg:py-28">
+      <div className="mx-auto max-w-[1600px] px-6 pt-4 pb-20 lg:px-12 lg:pt-6 lg:pb-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-8 border-t border-primary/20 pt-8">
           <div>
             <h2

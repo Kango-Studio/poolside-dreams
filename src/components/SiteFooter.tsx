@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import sjLogo from "../assets/logos/sj-landscaping-pools-logo-03.png";
+import sjLogo from "../assets/logos/sj-pools-logo-2026.png";
 
 export function SiteFooter() {
   return (
