@@ -54,9 +54,9 @@ function BlogPage() {
   return (
     <>
       <FramedHero src={hero} alt="Lap pool with fire-and-water feature at dusk by SJ Pools & Landscaping">
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">Blog</p>
-          <h1 className="mt-5 font-display text-5xl leading-[1.02] text-offwhite md:text-7xl">
+          <h1 className="mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
             Stories for life outdoors.
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-silver">

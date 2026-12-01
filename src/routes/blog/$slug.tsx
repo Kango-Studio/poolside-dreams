@@ -59,12 +59,16 @@ function BlogPostPage() {
   return (
     <>
       <FramedHero src={post.cover_url ?? undefined} alt={post.title}>
-        <Link
-          to="/blog"
-          className="eyebrow absolute left-6 top-28 z-10 inline-flex items-center gap-3 text-offwhite/80 transition-colors hover:text-sand lg:left-12"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.4} /> All Stories
-        </Link>
+        <div className="absolute inset-x-0 top-28 z-10">
+          <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-12">
+            <Link
+              to="/blog"
+              className="eyebrow inline-flex items-center gap-3 text-offwhite/80 transition-colors hover:text-sand"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.4} /> All Stories
+            </Link>
+          </div>
+        </div>
 
         {!post.cover_url && (
           <div className="absolute inset-0 flex items-center justify-center bg-navy-deep">
@@ -72,11 +76,11 @@ function BlogPostPage() {
           </div>
         )}
 
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">
             {post.category} · {post.published_at && formatDate(post.published_at)}
           </p>
-          <h1 className="mt-5 max-w-4xl font-display text-5xl leading-[1.02] text-offwhite md:text-7xl">
+          <h1 className="max-w-4xl mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
             {post.title}
           </h1>
           <p className="eyebrow mt-6 text-offwhite/70">By {SITE_NAME}</p>

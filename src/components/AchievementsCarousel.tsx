@@ -18,7 +18,6 @@ export function AchievementsCarousel() {
   const [viewport, api] = useEmblaCarousel({ align: "start", loop: true, containScroll: false });
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [navigationVersion, setNavigationVersion] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -52,14 +51,14 @@ export function AchievementsCarousel() {
   }, [api]);
 
   useEffect(() => {
-    if (!api || paused || hovered || dragging || reducedMotion || items.length < 2) return;
+    if (!api || paused || dragging || reducedMotion || items.length < 2) return;
     const timer = window.setTimeout(() => {
       if (api.canScrollNext()) api.scrollNext();
       else api.scrollTo(0);
       setNavigationVersion((version) => version + 1);
-    }, 5500);
+    }, 3500);
     return () => window.clearTimeout(timer);
-  }, [api, paused, hovered, dragging, reducedMotion, items.length, navigationVersion]);
+  }, [api, paused, dragging, reducedMotion, items.length, navigationVersion]);
 
   if (!items.length) return null;
 
@@ -136,10 +135,6 @@ export function AchievementsCarousel() {
         <div
           ref={viewport}
           className="overflow-hidden"
-          onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") setHovered(true);
-          }}
-          onPointerLeave={() => setHovered(false)}
         >
           <div className="-ml-6 flex touch-pan-y md:-ml-10">
             {items.map((item, index) => (

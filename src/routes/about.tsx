@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { CtaBand } from "./index";
-import heroAbout from "@/assets/about-hero.webp";
+import heroAbout from "@/assets/projects/tweed/33.webp";
 import constructionImg from "@/assets/about-working.webp";
 import ownerImg from "@/assets/about-owner.webp";
 const landscapeImg = getProjectImages("pike")[0];
@@ -36,7 +36,7 @@ function AboutPage() {
   return (
     <>
       <FramedHero src={heroAbout} alt="Infinity-edge pool and terraced landscape by SJ Pools & Landscaping">
-        <div className="relative grid w-full gap-10 px-6 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:pb-16">
+        <div className="relative mx-auto grid w-full max-w-[1600px] gap-10 px-6 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:pb-16">
           <div>
             <p className="eyebrow text-sand">30+ Years of Experience</p>
             <h1 className="mt-6 font-display text-[clamp(1.875rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">

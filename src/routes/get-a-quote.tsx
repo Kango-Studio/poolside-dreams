@@ -6,7 +6,7 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { pageMeta } from "@/lib/seo";
 
-import hero1 from "@/assets/quote-hero.webp";
+import hero1 from "@/assets/projects/miles/29.webp";
 
 export const Route = createFileRoute("/get-a-quote")({
   head: () =>
@@ -39,9 +39,9 @@ function GetAQuotePage() {
   return (
     <>
       <FramedHero src={hero1} alt="Infinity-edge pool and lit terrace at dusk by SJ Pools & Landscaping">
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">Get a Quote</p>
-          <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.02] text-offwhite md:text-7xl">
+          <h1 className="max-w-4xl mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
             See your backyard,
             <br />
             estimated price in real time.

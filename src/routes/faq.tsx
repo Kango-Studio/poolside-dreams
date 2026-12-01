@@ -31,9 +31,9 @@ function FaqPage() {
     <>
       <FramedHero src={hero1} alt="Pike outdoor living project">
 
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">Good to know</p>
-          <h1 className="mt-5 font-display text-5xl text-offwhite md:text-7xl">FAQ</h1>
+          <h1 className="mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">FAQ</h1>
         </div>
       </FramedHero>
 

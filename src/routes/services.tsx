@@ -101,9 +101,9 @@ function ServicesPage() {
   return (
     <>
       <FramedHero src={servicesHero} alt="Tweed outdoor living project">
-        <div className="relative w-full px-6 pb-12 lg:px-12 lg:pb-16">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">Services</p>
-          <h1 className="mt-6 font-display text-[clamp(1.5rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
+          <h1 className="mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
             <span className="block">Complete outdoor living,</span>
             <span className="block">designed as one.</span>
           </h1>

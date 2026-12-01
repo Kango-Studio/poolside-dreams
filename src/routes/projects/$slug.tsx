@@ -53,19 +53,23 @@ function ProjectDetailPage() {
     <>
       {/* Full-bleed hero */}
       <FramedHero src={hero} alt={project.title}>
-        <Link
-          to="/projects"
-          className="eyebrow absolute left-6 top-28 z-10 inline-flex items-center gap-3 text-offwhite/80 transition-colors hover:text-sand lg:left-12"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.4} /> All Projects
-        </Link>
+        <div className="absolute inset-x-0 top-28 z-10">
+          <div className="mx-auto w-full max-w-[1600px] px-6 lg:px-12">
+            <Link
+              to="/projects"
+              className="eyebrow inline-flex items-center gap-3 text-offwhite/80 transition-colors hover:text-sand"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.4} /> All Projects
+            </Link>
+          </div>
+        </div>
 
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">
             {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} ·
             Selected Work
           </p>
-          <h1 className="mt-5 font-display text-6xl leading-[0.95] text-offwhite md:text-8xl">
+          <h1 className="mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
             {project.title}
           </h1>
           <p className="eyebrow mt-6 text-offwhite/70">
