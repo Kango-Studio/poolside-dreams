@@ -1,4 +1,3 @@
-import { getProjectImages } from "@/lib/project-images";
 import { FramedHero } from "@/components/FramedHero";
 import { QuoteConfigurator } from "@/components/quote/QuoteConfigurator";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -7,7 +6,7 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { pageMeta } from "@/lib/seo";
 
-const hero1 = getProjectImages("kinnelon")[0];
+import hero1 from "@/assets/quote-hero.webp";
 
 export const Route = createFileRoute("/get-a-quote")({
   head: () =>
@@ -39,7 +38,7 @@ const steps = [
 function GetAQuotePage() {
   return (
     <>
-      <FramedHero src={hero1} alt="Kinnelon vanishing-edge pool project">
+      <FramedHero src={hero1} alt="Infinity-edge pool and lit terrace at dusk by SJ Pools & Landscaping">
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
           <p className="eyebrow text-sand">Get a Quote</p>
           <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.02] text-offwhite md:text-7xl">

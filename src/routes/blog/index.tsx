@@ -5,11 +5,10 @@ import { ArrowUpRight, ImageOff } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
 import { listPublishedPosts } from "@/lib/posts";
-import { getProjectImages } from "@/lib/project-images";
 import { pageMeta } from "@/lib/seo";
 import { CtaBand } from "../index";
 
-const hero = getProjectImages("margo")[0];
+import hero from "@/assets/blog-hero.webp";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => listPublishedPosts(),
@@ -54,7 +53,7 @@ function BlogPage() {
 
   return (
     <>
-      <FramedHero src={hero} alt="Margo outdoor living project">
+      <FramedHero src={hero} alt="Lap pool with fire-and-water feature at dusk by SJ Pools & Landscaping">
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 lg:px-12">
           <p className="eyebrow text-sand">Blog</p>
           <h1 className="mt-5 font-display text-5xl leading-[1.02] text-offwhite md:text-7xl">
