@@ -27,7 +27,7 @@ const steps = [
   },
   {
     title: "See real-time pricing",
-    text: "Pricing updates as you customize the project, so you know roughly where your budget lands before you talk to anyone.",
+    text: "Estimated prices are updated as you customize your project, so you know roughly where your budget lands before you talk to anyone.",
   },
   {
     title: "We take it from there",
@@ -38,7 +38,10 @@ const steps = [
 function GetAQuotePage() {
   return (
     <>
-      <FramedHero src={hero1} alt="Infinity-edge pool and lit terrace at dusk by SJ Pools & Landscaping">
+      <FramedHero
+        src={hero1}
+        alt="Infinity-edge pool and lit terrace at dusk by SJ Pools & Landscaping"
+      >
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">Get a Quote</p>
           <h1 className="max-w-4xl mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
@@ -54,27 +57,6 @@ function GetAQuotePage() {
         </div>
       </FramedHero>
 
-      <section className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12 lg:py-32">
-        <Reveal>
-          <p className="eyebrow text-muted-foreground">How it works</p>
-          <h2 className="mt-5 font-display text-4xl leading-[1.05] md:whitespace-nowrap md:text-5xl">
-            From sketch to site visit, in three steps.
-          </h2>
-        </Reveal>
-
-        <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
-          {steps.map((step, i) => (
-            <Reveal key={step.title} delay={i * 100}>
-              <div className="border-t border-border pt-6">
-                <p className="eyebrow text-sand">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-4 font-display text-2xl leading-tight">{step.title}</h3>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{step.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       <section className="bg-muted">
         <div className="mx-auto max-w-[1600px] px-6 py-24 lg:px-12 lg:py-32">
           <Reveal className="mx-auto max-w-2xl text-center">
@@ -82,12 +64,21 @@ function GetAQuotePage() {
             <h2 className="mt-5 font-display text-4xl leading-[1.05] md:text-5xl">
               Build your pool below.
             </h2>
-            <p className="mt-6 leading-relaxed text-muted-foreground">
-              Choose your yard, pool size and extras to see an estimated range as you go.
-              <br />
-              It takes about two minutes.
-            </p>
           </Reveal>
+
+          <ol className="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-3 md:gap-10">
+            {steps.map((step, i) => (
+              <Reveal key={step.title} as="li" delay={i * 100}>
+                <div className="border-t border-border pt-5">
+                  <p className="eyebrow text-sand">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 font-display text-xl leading-tight md:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
 
           <Reveal delay={120} className="mt-14">
             <div className="w-full rounded-md bg-background p-6 shadow-[0_40px_90px_-35px_rgba(0,0,0,0.3)] md:p-12 lg:p-16">
