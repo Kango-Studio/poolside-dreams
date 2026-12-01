@@ -53,7 +53,7 @@ function BlogPage() {
 
   return (
     <>
-      <FramedHero src={hero} alt="Lap pool with fire-and-water feature at dusk by SJ Pools & Landscaping">
+      <FramedHero src={hero} alt="Pool with tanning ledge and raised spa by SJ Pools & Landscaping">
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-12 lg:px-12 lg:pb-16">
           <p className="eyebrow text-sand">Blog</p>
           <h1 className="mt-6 font-display text-[clamp(2.25rem,6.5vw,5rem)] leading-[1.02] tracking-[-0.025em] text-offwhite">
