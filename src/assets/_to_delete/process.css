@@ -1,0 +1,57 @@
+
+/* ---------------------------------------------------------------------------
+   Home — The Process (sticky storytelling)
+   --------------------------------------------------------------------------- */
+.process-visual {
+  opacity: 0;
+  transform: scale(1.08);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1600ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+.process-visual.is-active {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: inset(0 0 0 0);
+  z-index: 2;
+}
+.process-visual.is-past {
+  opacity: 1;
+  transform: scale(1.02);
+  clip-path: inset(0 0 0 0);
+  z-index: 1;
+}
+
+.process-number {
+  transform: translateY(105%);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-number.is-active { transform: translateY(0); }
+.process-number.is-past { transform: translateY(-105%); }
+
+.process-caption { animation: process-caption-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes process-caption-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.process-closing {
+  opacity: 0.25;
+  transform: translateY(8px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-closing.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .process-visual,
+  .process-visual.is-past,
+  .process-visual.is-active { transform: none; clip-path: none; transition: opacity 300ms ease; }
+  .process-visual.is-past { opacity: 0; }
+  .process-number { transition: none; }
+  .process-caption { animation: none; }
+  .process-closing { opacity: 1; transform: none; transition: none; }
+}

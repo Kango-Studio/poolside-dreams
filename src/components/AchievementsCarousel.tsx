@@ -136,16 +136,16 @@ export function AchievementsCarousel() {
           ref={viewport}
           className="overflow-hidden"
         >
-          <div className="-ml-6 flex touch-pan-y md:-ml-10">
+          <div className="-ml-4 flex touch-pan-y md:-ml-6">
             {items.map((item, index) => (
               <figure
                 key={item.id}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${items.length}: ${item.title}`}
-                className="min-w-0 flex-[0_0_82%] pl-6 sm:flex-[0_0_46%] md:pl-10 lg:flex-[0_0_34%]"
+                className="min-w-0 flex-[0_0_72%] pl-4 sm:flex-[0_0_42%] md:flex-[0_0_30%] md:pl-6 lg:flex-[0_0_20%]"
               >
-                <div className="flex aspect-[3/4] items-center justify-center bg-primary/[0.035] p-4 sm:p-6">
+                <div className="flex aspect-[3/4] items-center justify-center bg-primary/[0.035] p-3 sm:p-4">
                   <img
                     src={item.image}
                     alt={preview ? "Project photo used to preview the carousel layout" : item.title}
@@ -154,14 +154,14 @@ export function AchievementsCarousel() {
                     className="max-h-full w-full object-contain shadow-[0_18px_32px_-16px_rgba(3,13,24,0.35)]"
                   />
                 </div>
-                <figcaption className="mt-6 border-t border-primary/15 pt-4">
+                <figcaption className="mt-4 border-t border-primary/15 pt-3">
                   <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-display text-2xl leading-tight">{item.title}</h3>
+                    <h3 className="font-display text-xl leading-tight">{item.title}</h3>
                     {item.year && (
                       <span className="text-sm font-light tabular-nums">{item.year}</span>
                     )}
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
                     {item.publication}
                   </p>
                 </figcaption>
