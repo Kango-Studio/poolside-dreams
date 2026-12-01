@@ -8,7 +8,7 @@ import { listPublishedPosts } from "@/lib/posts";
 import { pageMeta } from "@/lib/seo";
 import { CtaBand } from "../index";
 
-import hero from "@/assets/blog-hero.webp";
+import hero from "@/assets/blog-hero-v2.webp";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => listPublishedPosts(),
